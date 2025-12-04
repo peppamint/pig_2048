@@ -72,7 +72,6 @@ def move_down():
     move_right()
     grid = list(map(list, zip(*grid)))
 
-# --- DRAW ---
 def draw():
     screen.fill((30,30,30))
     for r in range(SIZE):
@@ -81,7 +80,6 @@ def draw():
             screen.blit(img, (c*TILE_SIZE, r*TILE_SIZE))
     pygame.display.flip()
 
-# --- MAIN LOOP ---
 running = True
 while running:
     draw()
