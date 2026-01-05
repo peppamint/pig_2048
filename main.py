@@ -15,6 +15,13 @@ tile_images = {
     4: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/peppa_guitar.jpeg"),
     8: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/pig_flute.webp"),
     16: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/chris_p_bacon.webp"),
+    32: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/cute_pig.jpg"),
+    64: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/mlp_pig.webp"),
+    128: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/evie_pig.webp"),
+    256: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/boba_pig.jpeg"),
+    512: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/banana_pig.jpeg"),
+    1024: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/spoink_pig.jpeg"),
+    2048: pygame.image.load("/Users/chloe/Desktop/pig_2048/images/lil miss piggy.jpeg")
 }
 
 for key in tile_images:
@@ -32,17 +39,19 @@ spawn_tile()
 spawn_tile()
 
 def compress(row):
-    """Move non-zero numbers left"""
+    # Move non-zero numbers left
     new = [i for i in row if i != 0]
     new += [0] * (SIZE - len(new))
     return new
 
 def merge(row):
-    """Merge equal neighbors"""
+    # Merge equal neighbors
     for i in range(SIZE-1):
         if row[i] == row[i+1] and row[i] != 0:
             row[i] *= 2
             row[i+1] = 0
+        if row[i] == 2048:
+            pygame.display.set_caption("you won!")
     return row
 
 def move_left():
